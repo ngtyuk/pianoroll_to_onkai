@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Roll to Onkai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="controls">
+            <div class="controls-left">
+                <button id="btn-play" title="再生 (Space)">&#9654; 再生</button>
+                <button id="btn-stop" title="停止 (Space)" disabled>&#9632; 停止</button>
+                <div class="control-group">
+                    <label for="bpm-input">BPM</label>
+                    <input type="number" id="bpm-input" value="120" min="20" max="300">
+                </div>
+                <div class="control-group">
+                    <label for="measures-input">小節数</label>
+                    <input type="number" id="measures-input" value="4" min="1" max="64">
+                </div>
+            </div>
+            <div class="controls-center">
+                <span id="info-display"></span>
+            </div>
+            <div class="controls-right">
+                <button id="btn-clear">クリア</button>
+                <button id="btn-export" class="btn-primary">書き出し</button>
+            </div>
+        </header>
+
+        <div id="track-bar">
+            <div id="track-tabs"></div>
+            <button id="btn-add-track" title="トラック追加">+</button>
+        </div>
+
+        <main id="piano-roll-container">
+            <div id="piano-keys"></div>
+            <div id="grid-wrapper">
+                <canvas id="grid-canvas"></canvas>
+            </div>
+        </main>
+
+        <div id="export-panel">
+            <div class="export-header">
+                <h3>音階データ</h3>
+                <button id="btn-close-export" title="閉じる">&times;</button>
+            </div>
+            <pre id="export-data"></pre>
+            <div class="export-actions">
+                <button id="btn-copy" class="btn-primary">クリップボードにコピー</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
